@@ -1,0 +1,41 @@
+name: NexAuth
+main: com.nexauth.NexAuth
+version: 1.0.0
+api-version: "1.21"
+description: A modern, secure and lightweight authentication system for Minecraft servers.
+author: NexAuth
+softdepend: [floodgate, Geyser-Spigot]
+
+commands:
+  register:
+    description: Register your account
+    usage: /register <password> <password>
+    aliases: [reg]
+  login:
+    description: Log in to your account
+    usage: /login <password>
+    aliases: [l]
+  logout:
+    description: Log out of your account
+    usage: /logout
+  settittle:
+    description: Change the authentication title
+    usage: /settittle <text>
+    aliases: [settitle]
+  authreload:
+    description: Reload the NexAuth configuration
+    usage: /authreload
+
+permissions:
+  nexauth.settitle:
+    description: Change the authentication title
+    default: op
+  nexauth.reload:
+    description: Reload the NexAuth configuration
+    default: op
+  nexauth.admin:
+    description: All NexAuth admin permissions
+    default: op
+    children:
+      nexauth.settitle: true
+      nexauth.reload: true

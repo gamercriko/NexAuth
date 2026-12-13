@@ -1,0 +1,67 @@
+# NexAuth - Secure Login. Secure Play.
+# Colour codes: &a &b &c &e ... , &l bold, &o italic, &n underline, &m strikethrough, &#RRGGBB hex.
+
+# Title shown inside the brackets of every NexAuth message. Change in-game with /settittle <text>.
+title: "&b&lNex&e&lAuth"
+
+# Verbose logging (never logs passwords).
+debug: false
+
+database:
+  type: sqlite          # only SQLite is supported in v1.0.0
+  file: "nexauth.db"    # relative to plugins/NexAuth/
+
+authentication:
+  timeout-seconds: 60           # kick unauthenticated players after this time (0 = never)
+  max-login-attempts: 5         # wrong passwords before kick (0 = unlimited)
+  min-password-length: 6
+  max-password-length: 64       # BCrypt itself is limited to 72 bytes
+  bcrypt-cost: 12
+  prevent-duplicate-sessions: true   # deny a second connection using an already-online name
+
+bedrock:
+  auto-authenticate: true       # Floodgate-verified Bedrock players skip register/login
+
+blindness:
+  enabled: true
+  amplifier: 0
+
+movement-lock:
+  enabled: true
+  block-teleport: true          # block teleports while unauthenticated
+
+command-lock:
+  allowed-commands: [login, l, register, reg]
+
+messages:
+  register-title: "&a&lPlease Register!"
+  register-subtitle: "&7/register <password> <password>"
+  register-instruction: "&7[{title}&7] /register <password> <password>"
+  login-title: "&e&lPlease Login!"
+  login-subtitle: "&7/login <password>"
+  login-instruction: "&7[{title}&7] /login <password>"
+  register-success: "&a[{title}&a] Registered Successfully!"
+  login-success: "&a[{title}&a] Login Successfully!"
+  logout-success: "&e[{title}&e] You have been logged out. Please login again."
+  usage-register: "&c[{title}&c] Usage: /register <password> <password>"
+  usage-login: "&c[{title}&c] Usage: /login <password>"
+  usage-settitle: "&c[{title}&c] Usage: /settittle <text>"
+  password-mismatch: "&c[{title}&c] The passwords do not match!"
+  password-too-short: "&c[{title}&c] Your password must be at least {min} characters long."
+  password-too-long: "&c[{title}&c] Your password must be at most {max} characters long."
+  already-registered: "&c[{title}&c] This account is already registered. Use /login <password>"
+  not-registered: "&c[{title}&c] You are not registered. Use /register <password> <password>"
+  already-logged-in: "&c[{title}&c] You are already logged in."
+  not-logged-in: "&c[{title}&c] You are not logged in."
+  wrong-password: "&c[{title}&c] Wrong password! Attempts left: {left}"
+  too-many-attempts-kick: "&c[{title}&c] Too many failed login attempts!"
+  timeout-kick: "&c[{title}&c] Authentication timed out!"
+  title-updated: "&a[{title}&a] Title updated!"
+  config-reloaded: "&a[{title}&a] Configuration reloaded!"
+  no-permission: "&c[{title}&c] You do not have permission to do that."
+  player-only: "&c[{title}&c] This command can only be used by players."
+  command-blocked: "&c[{title}&c] Please authenticate first!"
+  database-error: "&c[{title}&c] A database error occurred. Please try again later."
+  duplicate-session: "&c[{title}&c] A player with this name is already online."
+  name-case-conflict: "&c[{title}&c] Please join using the exact name: {name}"
+  bedrock-no-logout: "&c[{title}&c] Bedrock players are authenticated automatically."
